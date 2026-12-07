@@ -6,6 +6,7 @@ import * as rhel from "../src/setup-ros-rhel";
 import * as osx from "../src/setup-ros-osx";
 import * as windows from "../src/setup-ros-windows";
 
+import * as pip from "../src/package_manager/pip";
 import * as utils from "../src/utils";
 
 describe("basic workflow tests", () => {
@@ -97,5 +98,23 @@ describe("validate distribution test", () => {
 		// Does not exist or not all valid
 		await expect(utils.validateDistro(["foxy", "doesntexist"])).toBe(false);
 		await expect(utils.validateDistro(["master"])).toBe(false);
+	});
+});
+
+describe("pip tests", () => {
+	afterEach(() => {
+		jest.restoreAllMocks();
+	});
+
+	it("runs the full pip3 commands on every call without sudo", async () => {
+		const exec = jest.spyOn(actions_exec, "exec").mockResolvedValue(0);
+		await pip.runPython3PipInstall(["rosdep"], false);
+		await pip.runPython3PipInstall(["vcstool"], false);
+		expect(exec.mock.calls.map((call) => [call[0], call[1]])).toEqual([
+			["pip3", ["config", "set", "global.break-system-packages", "true"]],
+			["pip3", ["install", "--upgrade", "rosdep"]],
+			["pip3", ["config", "set", "global.break-system-packages", "true"]],
+			["pip3", ["install", "--upgrade", "vcstool"]],
+		]);
 	});
 });
