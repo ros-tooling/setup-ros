@@ -35298,8 +35298,8 @@ async function runPython3PipInstall(packages, run_with_sudo = true) {
         return utils_exec("sudo", pip3CommandLine.concat(packages), options);
     }
     else {
-        await utils_exec(pip3ConfigCommandLine[0], pip3ConfigCommandLine.splice(1));
-        return utils_exec(args[0], args.splice(1), options);
+        await utils_exec(pip3ConfigCommandLine[0], pip3ConfigCommandLine.slice(1));
+        return utils_exec(args[0], args.slice(1), options);
     }
 }
 /**
