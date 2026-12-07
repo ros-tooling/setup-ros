@@ -90,8 +90,8 @@ export async function runPython3PipInstall(
 		await utils.exec("sudo", pip3ConfigCommandLine);
 		return utils.exec("sudo", pip3CommandLine.concat(packages), options);
 	} else {
-		await utils.exec(pip3ConfigCommandLine[0], pip3ConfigCommandLine.splice(1));
-		return utils.exec(args[0], args.splice(1), options);
+		await utils.exec(pip3ConfigCommandLine[0], pip3ConfigCommandLine.slice(1));
+		return utils.exec(args[0], args.slice(1), options);
 	}
 }
 
